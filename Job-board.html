@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerHub | Find Your Dream Job</title>
+    <meta name="description" content="Discover thousands of job opportunities across various industries. Find your perfect career match today.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#2563eb",
+                        secondary: "#1e40af",
+                        accent: "#f59e0b",
+                        light: "#f8fafc",
+                        dark: "#1e293b"
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-gray-50 font-sans">
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4">
+            <nav class="flex items-center justify-between py-4">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                        <i class="fas fa-briefcase text-white text-xl"></i>
+                    </div>
+                    <a href="#" class="text-2xl font-bold text-dark" onclick="event.preventDefault(); navigateTo('home')">CareerHub</a>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#" class="text-gray-700 hover:text-primary font-medium transition-colors" onclick="event.preventDefault(); navigateTo('jobs')">Find Jobs</a>
+                    <a href="#" class="text-gray-700 hover:text-primary font-medium transition-colors" onclick="event.preventDefault(); navigateTo('companies')">Companies</a>
+                    <a href="#" class="text-gray-700 hover:text-primary font-medium transition-colors" onclick="event.preventDefault(); navigateTo('career-advice')">Career Advice</a>
+                    <a href="#" class="text-gray-700 hover:text-primary font-medium transition-colors" onclick="event.preventDefault(); navigateTo('post-job')">Post a Job</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button class="px-4 py-2 text-primary font-medium hover:bg-blue-50 rounded-lg transition-colors" onclick="navigateTo('login')">
+                        Sign In
+                    </button>
+                    <button class="px-4 py-2 bg-primary text-white font-medium rounded-lg hover:bg-secondary transition-colors" onclick="navigateTo('register')">
+                        Get Started
+                    </button>
+                    <button class="md:hidden text-gray-700">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-primary to-secondary text-white py-16 md:py-24">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6">Find Your Dream Job Today</h1>
+                <p class="text-xl mb-10 text-blue-100">Discover thousands of job opportunities from top companies worldwide</p>
+                
+                <!-- Search Bar -->
+                <div class="bg-white rounded-lg shadow-xl p-2 flex flex-col md:flex-row gap-2">
+                    <div class="flex-1 flex items-center px-4 py-3">
+                        <i class="fas fa-search text-gray-400 mr-3"></i>
+                        <input type="text" placeholder="Job title, keywords, or company" class="w-full focus:outline-none text-gray-800">
+                    </div>
+                    <div class="flex-1 flex items-center px-4 py-3 border-l border-gray-200">
+                        <i class="fas fa-map-marker-alt text-gray-400 mr-3"></i>
+                        <input type="text" placeholder="City, state, or remote" class="w-full focus:outline-none text-gray-800">
+                    </div>
+                    <button class="bg-accent text-white px-8 py-3 rounded-lg font-semibold hover:bg-yellow-600 transition-colors">
+                        Search Jobs
+                    </button>
+                </div>
+                
+                <div class="mt-8 flex flex-wrap justify-center gap-4">
+                    <span class="text-blue-100">Popular Searches:</span>
+                    <a href="#" class="bg-white/10 hover:bg-white/20 px-3 py-1 rounded-full transition-colors" onclick="event.preventDefault(); searchByKeyword('Software Engineer')">Software Engineer</a>
+                    <a href="#" class="bg-white/10 hover:bg-white/20 px-3 py-1 rounded-full transition-colors" onclick="event.preventDefault(); searchByKeyword('Marketing Manager')">Marketing Manager</a>
+                    <a href="#" class="bg-white/10 hover:bg-white/20 px-3 py-1 rounded-full transition-colors" onclick="event.preventDefault(); searchByKeyword('Data Analyst')">Data Analyst</a>
+                    <a href="#" class="bg-white/10 hover:bg-white/20 px-3 py-1 rounded-full transition-colors" onclick="event.preventDefault(); searchByKeyword('Remote')">Remote</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Jobs Section -->
+    <main class="container mx-auto px-4 py-12">
+        <div class="flex justify-between items-center mb-10">
+            <div>
+                <h2 class="text-3xl font-bold text-dark mb-2">Featured Jobs</h2>
+                <p class="text-gray-600">Hand-picked opportunities from top companies</p>
+            </div>
+            <a href="#" class="text-primary font-semibold hover:text-secondary transition-colors" onclick="event.preventDefault(); navigateTo('all-jobs')">
+                View All Jobs <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+
+        <!-- Job Listings Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12" id="jobListings">
+            <!-- Job cards will be populated by JavaScript -->
+        </div>
+
+        <!-- Categories Section -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-dark mb-10 text-center">Browse by Category</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 text-center hover:shadow-md transition-shadow cursor-pointer" onclick="filterByCategory('Technology')">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-laptop-code text-primary text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-1">Technology</h3>
+                    <p class="text-gray-500 text-sm">1,234 jobs</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 text-center hover:shadow-md transition-shadow cursor-pointer" onclick="filterByCategory('Marketing')">
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-bullhorn text-green-600 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-1">Marketing</h3>
+                    <p class="text-gray-500 text-sm">856 jobs</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 text-center hover:shadow-md transition-shadow cursor-pointer" onclick="filterByCategory('Finance')">
+                    <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-chart-line text-yellow-600 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-1">Finance</h3>
+                    <p class="text-gray-500 text-sm">723 jobs</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 text-center hover:shadow-md transition-shadow cursor-pointer" onclick="filterByCategory('Healthcare')">
+                    <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-heartbeat text-red-600 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-1">Healthcare</h3>
+                    <p class="text-gray-500 text-sm">945 jobs</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 text-center hover:shadow-md transition-shadow cursor-pointer" onclick="filterByCategory('Design')">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-palette text-purple-600 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-1">Design</h3>
+                    <p class="text-gray-500 text-sm">512 jobs</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 text-center hover:shadow-md transition-shadow cursor-pointer" onclick="filterByCategory('Education')">
+                    <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-graduation-cap text-indigo-600 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-1">Education</h3>
+                    <p class="text-gray-500 text-sm">634 jobs</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Top Companies Section -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-dark mb-10 text-center">Top Companies Hiring</h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 text-center hover:shadow-md transition-shadow">
+                    <img src="https://picsum.photos/80?random=1" alt="TechCorp logo" class="w-20 h-20 rounded-full mx-auto mb-4 object-cover" loading="lazy">
+                    <h3 class="font-semibold text-gray-800 mb-1">TechCorp</h3>
+                    <p class="text-gray-500 text-sm mb-3">45 open positions</p>
+                    <button class="text-primary text-sm font-medium hover:text-secondary transition-colors" onclick="viewCompanyJobs('TechCorp')">View Jobs</button>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 text-center hover:shadow-md transition-shadow">
+                    <img src="https://picsum.photos/80?random=2" alt="Global Finance logo" class="w-20 h-20 rounded-full mx-auto mb-4 object-cover" loading="lazy">
+                    <h3 class="font-semibold text-gray-800 mb-1">Global Finance</h3>
+                    <p class="text-gray-500 text-sm mb-3">32 open positions</p>
+                    <button class="text-primary text-sm font-medium hover:text-secondary transition-colors" onclick="viewCompanyJobs('Global Finance')">View Jobs</button>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 text-center hover:shadow-md transition-shadow">
+                    <img src="https://picsum.photos/80?random=3" alt="HealthPlus logo" class="w-20 h-20 rounded-full mx-auto mb-4 object-cover" loading="lazy">
+                    <h3 class="font-semibold text-gray-800 mb-1">HealthPlus</h3>
+                    <p class="text-gray-500 text-sm mb-3">28 open positions</p>
+                    <button class="text-primary text-sm font-medium hover:text-secondary transition-colors" onclick="viewCompanyJobs('HealthPlus')">View Jobs</button>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 text-center hover:shadow-md transition-shadow">
+                    <img src="https://picsum.photos/80?random=4" alt="DesignStudio logo" class="w-20 h-20 rounded-full mx-auto mb-4 object-cover" loading="lazy">
+                    <h3 class="font-semibold text-gray-800 mb-1">DesignStudio</h3>
+                    <p class="text-gray-500 text-sm mb-3">19 open positions</p>
+                    <button class="text-primary text-sm font-medium hover:text-secondary transition-colors" onclick="viewCompanyJobs('DesignStudio')">View Jobs</button>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border border-gray-100 text-center hover:shadow-md transition-shadow">
+                    <img src="https://picsum.photos/80?random=5" alt="EduTech logo" class="w-20 h-20 rounded-full mx-auto mb-4 object-cover" loading="lazy">
+                    <h3 class="font-semibold text-gray-800 mb-1">EduTech</h3>
+                    <p class="text-gray-500 text-sm mb-3">26 open positions</p>
+                    <button class="text-primary text-sm font-medium hover:text-secondary transition-colors" onclick="viewCompanyJobs('EduTech')">View Jobs</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Newsletter Section -->
+        <section class="bg-gradient-to-r from-primary to-secondary rounded-2xl p-8 md:p-12 text-white mb-16">
+            <div class="max-w-2xl mx-auto text-center">
+                <h2 class="text-3xl font-bold mb-4">Get Job Alerts</h2>
+                <p class="text-blue-100 mb-8">Subscribe to our newsletter and get the latest job opportunities delivered to your inbox</p>
+                <div class="flex flex-col md:flex-row gap-4">
+                    <input type="email" placeholder="Enter your email address" class="flex-1 px-6 py-3 rounded-lg text-gray-800 focus:outline-none">
+                    <button class="bg-accent text-white px-8 py-3 rounded-lg font-semibold hover:bg-yellow-600 transition-colors">
+                        Subscribe Now
+                    </button>
+                </div>
+                <p class="text-sm text-blue-200 mt-4">By subscribing, you agree to our Privacy Policy</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-12 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <div class="flex items-center space-x-2 mb-6">
+                        <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                            <i class="fas fa-briefcase text-white text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-bold">CareerHub</span>
+                    </div>
+                    <p class="text-gray-400">Connecting talented professionals with amazing career opportunities worldwide.</p>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">For Job Seekers</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors" onclick="event.preventDefault(); navigateTo('browse-jobs')">Browse Jobs</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors" onclick="event.preventDefault(); navigateTo('companies')">Browse Companies</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors" onclick="event.preventDefault(); navigateTo('career-advice')">Career Advice</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors" onclick="event.preventDefault(); navigateTo('resume-builder')">Resume Builder</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">For Employers</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors" onclick="event.preventDefault(); navigateTo('post-job')">Post a Job</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors" onclick="event.preventDefault(); navigateTo('pricing')">Pricing</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors" onclick="event.preventDefault(); navigateTo('employer-dashboard')">Employer Dashboard</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors" onclick="event.preventDefault(); navigateTo('recruitment-solutions')">Recruitment Solutions</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-6">Contact Us</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-envelope mr-3"></i>
+                            <span>support@careerhub.com</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-phone mr-3"></i>
+                            <span>+1 (555) 123-4567</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-map-marker-alt mr-3"></i>
+                            <span>123 Career Street, San Francisco, CA</span>
+                        </li>
+                    </ul>
+                    <div class="flex space-x-4 mt-6">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 mb-4 md:mb-0">&copy; 2024 CareerHub. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors" onclick="event.preventDefault(); navigateTo('privacy')">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors" onclick="event.preventDefault(); navigateTo('terms')">Terms of Service</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors" onclick="event.preventDefault(); navigateTo('cookies')">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cookie Consent -->
+    <div id="cookieConsent" class="fixed bottom-0 left-0 right-0 bg-dark text-white p-4 shadow-lg transform translate-y-0 transition-transform duration-300">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="mb-4 md:mb-0 md:mr-6">
+                    <p class="text-gray-300">We use cookies to enhance your experience. By continuing to visit this site you agree to our use of cookies.</p>
+                </div>
+                <div class="flex space-x-4">
+                    <button onclick="acceptCookies()" class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-secondary transition-colors">
+                        Accept All
+                    </button>
+                    <button onclick="declineCookies()" class="bg-gray-700 text-white px-6 py-2 rounded-lg hover:bg-gray-600 transition-colors">
+                        Decline
+                    </button>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors" onclick="event.preventDefault(); navigateTo('cookie-settings')">
+                        Cookie Settings
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Define job data at the beginning
+        const jobs = [
+            {
+                "id": 1,
+                "title": "Senior Frontend Developer",
+                "company": "TechCorp",
+                "location": "San Francisco, CA",
+                "type": "Full-time",
+                "category": "Technology",
+                "salary": "$120,000 - $160,000",
+                "posted": "2 days ago",
+                "remote": true,
+                "logo": "https://picsum.photos/60?random=6",
+                "description": "We're looking for an experienced Frontend Developer to join our team..."
+            },
+            {
+                "id": 2,
+                "title": "Marketing Manager",
+                "company": "Global Finance",
+                "location": "New York, NY",
+                "type": "Full-time",
+                "category": "Marketing",
+                "salary": "$90,000 - $120,000",
+                "posted": "1 day ago",
+                "remote": false,
+                "logo": "https://picsum.photos/60?random=7",
+                "description": "Lead our marketing team and develop innovative strategies..."
+            },
+            {
+                "id": 3,
+                "title": "Data Analyst",
+                "company": "HealthPlus",
+                "location": "Remote",
+                "type": "Contract",
+                "category": "Technology",
+                "salary": "$80,000 - $100,000",
+                "posted": "3 days ago",
+                "remote": true,
+                "logo": "https://picsum.photos/60?random=8",
+                "description": "Analyze healthcare data to provide insights for decision making..."
+            },
+            {
+                "id": 4,
+                "title": "UX Designer",
+                "company": "DesignStudio",
+                "location": "Austin, TX",
+                "type": "Full-time",
+                "category": "Design",
+                "salary": "$85,000 - $110,000",
+                "posted": "5 days ago",
+                "remote": true,
+                "logo": "https://picsum.photos/60?random=9",
+                "description": "Create beautiful and intuitive user experiences for our products..."
+            },
+            {
+                "id": 5,
+                "title": "Financial Analyst",
+                "company": "Global Finance",
+                "location": "Chicago, IL",
+                "type": "Full-time",
+                "category": "Finance",
+                "salary": "$75,000 - $95,000",
+                "posted": "1 week ago",
+                "remote": false,
+                "logo": "https://picsum.photos/60?random=10",
+                "description": "Provide financial analysis and insights for investment decisions..."
+            },
+            {
+                "id": 6,
+                "title": "Nurse Practitioner",
+                "company": "HealthPlus",
+                "location": "Boston, MA",
+                "type": "Full-time",
+                "category": "Healthcare",
+                "salary": "$95,000 - $125,000",
+                "posted": "2 days ago",
+                "remote": false,
+                "logo": "https://picsum.photos/60?random=11",
+                "description": "Provide primary care services in our state-of-the-art facility..."
+            }
+        ];
+
+        // Define categories data
+        const categories = [
+            { "name": "Technology", "count": 1234, "icon": "fas fa-laptop-code" },
+            { "name": "Marketing", "count": 856, "icon": "fas fa-bullhorn" },
+            { "name": "Finance", "count": 723, "icon": "fas fa-chart-line" },
+            { "name": "Healthcare", "count": 945, "icon": "fas fa-heartbeat" },
+            { "name": "Design", "count": 512, "icon": "fas fa-palette" },
+            { "name": "Education", "count": 634, "icon": "fas fa-graduation-cap" }
+        ];
+
+        // Initialize the page
+        document.addEventListener("DOMContentLoaded", function() {
+            renderJobListings();
+            checkCookieConsent();
+        });
+
+        // Render job listings
+        function renderJobListings() {
+            const container = document.getElementById("jobListings");
+            container.innerHTML = "";
+            
+            jobs.forEach(job => {
+                const jobCard = createJobCard(job);
+                container.appendChild(jobCard);
+            });
+        }
+
+        // Create job card element
+        function createJobCard(job) {
+            const card = document.createElement("div");
+            card.className = "bg-white rounded-lg shadow-sm border border-gray-100 p-6 hover:shadow-md transition-shadow";
+            card.innerHTML = `
+                <div class="flex items-start justify-between mb-4">
+                    <div class="flex items-center">
+                        <img src="${job.logo}" alt="${job.company} logo" class="w-12 h-12 rounded-lg object-cover mr-4" loading="lazy">
+                        <div>
+                            <h3 class="font-bold text-lg text-gray-800 mb-1">${job.title}</h3>
+                            <p class="text-gray-600">${job.company}</p>
+                        </div>
+                    </div>
+                    ${job.remote ? '<span class="bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full">Remote</span>' : ''}
+                </div>
+                
+                <p class="text-gray-600 mb-4 line-clamp-2">${job.description}</p>
+                
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="bg-gray-100 text-gray-800 text-sm px-3 py-1 rounded-full">${job.type}</span>
+                    <span class="bg-gray-100 text-gray-800 text-sm px-3 py-1 rounded-full">${job.category}</span>
+                    <span class="bg-gray-100 text-gray-800 text-sm px-3 py-1 rounded-full">${job.location}</span>
+                </div>
+                
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="font-semibold text-gray-800">${job.salary}</p>
+                        <p class="text-sm text-gray-500">Posted ${job.posted}</p>
+                    </div>
+                    <button class="bg-primary text-white px-6 py-2 rounded-lg font-medium hover:bg-secondary transition-colors" onclick="applyForJob(${job.id})">
+                        Apply Now
+                    </button>
+                </div>
+            `;
+            
+            card.addEventListener("click", function(e) {
+                if (!e.target.closest("button")) {
+                    viewJobDetails(job.id);
+                }
+            });
+            
+            return card;
+        }
+
+        // Navigation functions
+        function navigateTo(page) {
+            console.log("Navigating to:", page);
+            // In a real application, this would handle routing
+            alert("Navigating to " + page + " page");
+        }
+
+        function searchByKeyword(keyword) {
+            console.log("Searching for:", keyword);
+            const searchInput = document.querySelector("input[type='text']");
+            if (searchInput) {
+                searchInput.value = keyword;
+            }
+            alert("Searching for: " + keyword);
+        }
+
+        function filterByCategory(category) {
+            console.log("Filtering by category:", category);
+            alert("Filtering jobs by category: " + category);
+        }
+
+        function viewCompanyJobs(company) {
+            console.log("Viewing jobs for:", company);
+            alert("Viewing all jobs at " + company);
+        }
+
+        function applyForJob(jobId) {
+            console.log("Applying for job:", jobId);
+            alert("Applying for job ID: " + jobId);
+        }
+
+        function viewJobDetails(jobId) {
+            console.log("Viewing job details:", jobId);
+            alert("Viewing details for job ID: " + jobId);
+        }
+
+        // Cookie consent functions
+        function checkCookieConsent() {
+            const consent = localStorage.getItem("cookieConsent");
+            if (!consent) {
+                document.getElementById("cookieConsent").classList.remove("translate-y-full");
+            }
+        }
+
+        function acceptCookies() {
+            localStorage.setItem("cookieConsent", "accepted");
+            document.getElementById("cookieConsent").classList.add("translate-y-full");
+        }
+
+        function declineCookies() {
+            localStorage.setItem("cookieConsent", "declined");
+            document.getElementById("cookieConsent").classList.add("translate-y-full");
+        }
+
+        // Mobile menu toggle
+        document.querySelector(".md\\:hidden button").addEventListener("click", function() {
+            const mobileMenu = document.querySelector(".hidden.md\\:flex");
+            if (mobileMenu) {
+                mobileMenu.classList.toggle("hidden");
+                mobileMenu.classList.toggle("flex");
+                mobileMenu.classList.toggle("flex-col");
+                mobileMenu.classList.toggle("absolute");
+                mobileMenu.classList.toggle("top-16");
+                mobileMenu.classList.toggle("left-0");
+                mobileMenu.classList.toggle("right-0");
+                mobileMenu.classList.toggle("bg-white");
+                mobileMenu.classList.toggle("shadow-lg");
+                mobileMenu.classList.toggle("p-4");
+                mobileMenu.classList.toggle("space-y-4");
+            }
+        });
+
+        // Search functionality
+        document.querySelector("button.bg-accent").addEventListener("click", function() {
+            const keyword = document.querySelector("input[placeholder*='Job title']").value;
+            const location = document.querySelector("input[placeholder*='City']").value;
+            console.log("Searching jobs with keyword:", keyword, "and location:", location);
+            alert("Searching for jobs with keyword: " + keyword + " in location: " + location);
+        });
+
+        // Newsletter subscription
+        document.querySelector(".bg-accent.text-white").addEventListener("click", function() {
+            const email = document.querySelector("input[type='email']").value;
+            if (email && email.includes("@")) {
+                alert("Thank you for subscribing to our newsletter!");
+                document.querySelector("input[type='email']").value = "";
+            } else {
+                alert("Please enter a valid email address");
+            }
+        });
+    </script>
+</body>
+
+</html>
